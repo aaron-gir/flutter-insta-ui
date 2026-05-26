@@ -14,15 +14,13 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   bool isFavourite = false;
-
-void favoriteToggle() {
+  @override
+  Widget build(BuildContext context) {
+    void favoriteToggle() {
   setState(() {
     isFavourite = !isFavourite;
   });
 }
-
-  @override
-  Widget build(BuildContext context) {
   return Scaffold(
       backgroundColor: Colors.grey[300],
         appBar: AppBar(
@@ -48,6 +46,11 @@ void favoriteToggle() {
                         color: Colors.black),
                 SizedBox(width: 12),
                 GestureDetector(
+                  onDoubleTap: (){
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Double tap detected."))
+                    );
+                  },
                   onTap: () {
                     favoriteToggle();
                   },
