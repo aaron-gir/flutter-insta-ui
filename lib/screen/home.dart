@@ -4,15 +4,28 @@ import 'package:insta_ui/stories.dart';
 var user_name = Stories.keys.toList();
 var user_image = Stories.values.toList();
 
-class Home extends StatelessWidget {
+
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[300],
+  State<Home> createState() => _HomeState();
+}
 
-      appBar: AppBar(
+class _HomeState extends State<Home> {
+  bool isFavourite = false;
+
+void favoriteToggle() {
+  setState(() {
+    isFavourite = !isFavourite;
+  });
+}
+
+  @override
+  Widget build(BuildContext context) {
+  return Scaffold(
+      backgroundColor: Colors.grey[300],
+        appBar: AppBar(
         backgroundColor: Colors.white,
         toolbarHeight: 180,
         elevation: 20,
@@ -30,9 +43,19 @@ class Home extends StatelessWidget {
                   ),
                 ),
                 Spacer(),
-                Icon(Icons.chat, color: Colors.black),
+                Icon(
+                        Icons.chat,
+                        color: Colors.black),
                 SizedBox(width: 12),
-                Icon(Icons.favorite_outline, color: Colors.black),
+                GestureDetector(
+                  onTap: () {
+                    favoriteToggle();
+                  },
+                    child: Icon(
+                      isFavourite? Icons.favorite : Icons.favorite_outline,
+                      color: isFavourite? Colors.red : Colors.black,
+                    )
+                ),
               ],
             ),
             SizedBox(height: 15),
